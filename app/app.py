@@ -165,3 +165,22 @@ async def ollama_unavailable_handler(request, exc: OllamaServiceUnavailableError
             "message": str(exc)
         }
     )
+
+
+# Include authentication routes
+from app.auth import auth_router
+from app.db import init_db
+from app.payments import payments_router
+from app.services import rag_router
+from app.storage import storage_router
+
+app.include_router(auth_router)
+app.include_router(storage_router)
+app.include_router(rag_router)
+app.include_router(payments_router)
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Initialize database on startup."""
+    init_db()
