@@ -1,7 +1,10 @@
 fastapi
-fastapi-users[sqlalquemy]
+fastapi-users[sqlalchemy]
 dotenv
 uvicorn[standard]
+passlib[bcrypt]
+PyJWT
+alembic
 langchain
 langchain-core
 langchain-ollama
