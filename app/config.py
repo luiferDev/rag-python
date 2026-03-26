@@ -1,5 +1,8 @@
 """Application configuration using pydantic-settings."""
 
+import os
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,6 +16,19 @@ class Settings(BaseSettings):
         extra="ignore"
     )
 
+    # Database Configuration
+    database_url: str = "sqlite:///./rag_python.db"
+    
+    # Get DATABASE_URL from env if set (for compatibility)
+    @property
+    def DATABASE_URL(self) -> str:
+        return os.getenv("DATABASE_URL", self.database_url)
+
+    # Auth Configuration
+    secret_key: str = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 24 * 60  # 24 hours
+    
     # Pinecone Configuration
     pinecone_api_key: str = ""
 
