@@ -173,11 +173,13 @@ from app.db import init_db
 from app.payments import payments_router
 from app.services import rag_router
 from app.storage import storage_router
+from app.widget import widget_router
 
 app.include_router(auth_router)
 app.include_router(storage_router)
 app.include_router(rag_router)
 app.include_router(payments_router)
+app.include_router(widget_router)
 
 
 @app.on_event("startup")

@@ -1,0 +1,118 @@
+/* 
+ * Base CSS for RAG Chat Widget 
+ * This file is imported into the main component
+ * CSS variables can be overridden by host sites for customization
+ */
+
+:root {
+  /* Primary colors */
+  --rag-primary-color: #667eea;
+  --rag-secondary-color: #764ba2;
+  
+  /* Text colors */
+  --rag-text-primary: #333;
+  --rag-text-secondary: #666;
+  --rag-text-light: #999;
+  --rag-text-inverse: #fff;
+  
+  /* Background colors */
+  --rag-bg-primary: #fff;
+  --rag-bg-secondary: #f5f5f5;
+  --rag-bg-primary-hover: #f0f0f0;
+  
+  /* Message colors */
+  --rag-user-msg-bg: #667eea;
+  --rag-bot-msg-bg: #f0f2f5;
+  
+  /* Spacing */
+  --rag-spacing-xs: 4px;
+  --rag-spacing-sm: 8px;
+  --rag-spacing-md: 16px;
+  --rag-spacing-lg: 24px;
+  
+  /* Border radius */
+  --rag-radius-sm: 8px;
+  --rag-radius-md: 12px;
+  --rag-radius-lg: 16px;
+  --rag-radius-full: 9999px;
+  
+  /* Shadows */
+  --rag-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --rag-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --rag-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+  
+  /* Transitions */
+  --rag-transition-fast: 0.15s ease;
+  --rag-transition-normal: 0.3s ease;
+  
+  /* Typography */
+  --rag-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --rag-font-size-xs: 10px;
+  --rag-font-size-sm: 12px;
+  --rag-font-size-md: 14px;
+  --rag-font-size-lg: 16px;
+}
+
+/* Premium theme - overrides via CSS variables when authenticated */
+:host(.premium) {
+  --rag-primary-color: var(--rag-custom-primary, #667eea);
+  --rag-secondary-color: var(--rag-custom-secondary, #764ba2);
+  --rag-user-msg-bg: var(--rag-custom-primary, #667eea);
+  --rag-shadow-md: var(--rag-custom-shadow, 0 4px 16px rgba(0, 0, 0, 0.12));
+}
+
+/* Custom brand colors - host can override these */
+:host {
+  --rag-custom-primary: var(--rag-primary-color);
+  --rag-custom-secondary: var(--rag-secondary-color);
+  --rag-custom-text: var(--rag-text-primary);
+  --rag-custom-shadow: var(--rag-shadow-md);
+}
+
+/* Launcher button styles */
+.launcher-btn {
+  background: var(--rag-primary-color);
+  color: var(--rag-text-inverse);
+}
+
+.launcher-btn:hover {
+  background: var(--rag-secondary-color);
+}
+
+/* User message bubble */
+.message-user {
+  background: var(--rag-user-msg-bg);
+  color: var(--rag-text-inverse);
+}
+
+/* Bot message bubble */
+.message-bot {
+  background: var(--rag-bot-msg-bg);
+  color: var(--rag-text-primary);
+}
+
+/* Input send button */
+.send-btn {
+  background: var(--rag-primary-color);
+  color: var(--rag-text-inverse);
+}
+
+.send-btn:hover {
+  background: var(--rag-secondary-color);
+}
+
+/* Premium badge */
+.premium-badge {
+  background: linear-gradient(135deg, var(--rag-primary-color), var(--rag-secondary-color));
+  color: var(--rag-text-inverse);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  :host {
+    --rag-chat-window-width: 100vw !important;
+    --rag-chat-window-height: 100vh !important;
+    --rag-launcher-bottom: 0 !important;
+    --rag-launcher-right: 0 !important;
+  }
+}
